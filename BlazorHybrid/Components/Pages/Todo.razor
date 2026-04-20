@@ -1,0 +1,28 @@
+@page "/todo"
+@inject BlazorHybrid.Services.TodoService TodoService
+
+<h3>Todo (@TodoService.PendingCount offen)</h3>
+
+<ul>
+    @foreach (var item in TodoService.Items)
+    {
+        <li>
+            <input type="checkbox" checked="@item.IsDone"
+                   @onchange="() => { TodoService.Toggle(item); }" />
+            <span style="@(item.IsDone ? "text-decoration: line-through" : "")">@item.Title</span>
+        </li>
+    }
+</ul>
+
+<input @bind="newTitle" placeholder="Neue Aufgabe..." />
+<button @onclick="AddItem">Hinzufügen</button>
+
+@code {
+    private string newTitle = string.Empty;
+
+    private void AddItem()
+    {
+        TodoService.Add(newTitle);
+        newTitle = string.Empty;
+    }
+}
